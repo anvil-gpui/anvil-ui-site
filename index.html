@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anvil UI: UI components for Rust GPUI apps</title>
+<meta name="description" content="Themed, typed components for desktop apps built on GPUI, the Rust UI framework behind Zed. Open source under MIT or Apache-2.0.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anvil UI: UI components for Rust GPUI apps">
+<meta property="og:description" content="Themed, typed components for desktop apps built on GPUI.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<!-- <link rel="canonical" href="https://[domain]/"> once the domain is known -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<!-- page CSS: only inside the visuals (the window, the code panes, the Button previews) -->
+<style>
+  /* the window's painted ground while WebGL loads or is refused */
+  .hero__window { background:
+    radial-gradient(120% 60% at 70% 118%, #6f7f3a 0 40%, transparent 41%),
+    radial-gradient(90% 50% at 10% 108%, #57703f 0 42%, transparent 43%),
+    radial-gradient(80% 40% at 60% 92%, #9fb2c4 0 40%, transparent 41%),
+    linear-gradient(#5f93cc, #a9c7e4 70%, #c8d6dd); }
+  .win { background: #111214; color: #e8eaec; border-radius: 10px; overflow: hidden; text-align: left;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  .win__bar { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; font: 400 13px/1 var(--font-text); color: #9aa0a6; border-bottom: 1px solid rgb(255 255 255 / .07); }
+  .win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3e43; }
+  .win__bar b { color: #e8eaec; font-weight: 500; margin-left: 6px; }
+  .win__body { display: grid; grid-template-columns: minmax(0, 452fr) minmax(0, 428fr); align-items: start; }
+  .code { margin: 0; padding: 16px 18px; font: 400 13px/1.65 var(--font-mono); color: #d6d9dc; white-space: pre; overflow: hidden; }
+  .code .k { color: #dafa9c; } .code .t { color: #8fc7ff; } .code .s { color: #f5c38b; } .code .c { color: #6f757b; } .code .f { color: #e6e6e6; }
+  .preview { padding: 16px 18px; display: grid; align-content: start; gap: 12px; }
+  /* one look for the main action: the lit footer keeps the page's lime action, as the kit does on light pages */
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  /* body text in the ink (7:1 on the near-black ground) */
+  .hero--centred .hero__lead, #statement .mo-la__sub { color: var(--ink); }
+  /* Geist's ascenders stand taller than the kit's .86 leading allows: give the footer name its full line */
+  .close__word { line-height: 1.05; }
+  .brow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .b { --c: #3f3f46; --on: #fff; --t: #ecedee; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px; border-radius: 10px;
+    font: 500 13px/1 var(--font-text); border: 2px solid transparent; background: var(--c); color: var(--on); }
+  .b--p { --c: #006fee; --t: #006fee; } .b--d { --c: #f31260; --t: #f31260; }
+  .b--bordered { background: transparent; border-color: var(--c); color: var(--t); }
+  .b--flat { background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--t); }
+  .b--ghost { background: transparent; color: var(--t); }
+  .b--default.b--bordered, .b--default.b--flat, .b--default.b--ghost { color: #ecedee; }
+  .b--lg { height: 40px; padding: 0 18px; font-size: 14px; border-radius: 12px; }
+  .b--sm { height: 26px; padding: 0 9px; font-size: 12px; border-radius: 8px; }
+  .b--off { opacity: .5; }
+  /* feature panels: one dark pane each, rising out of the panel's bottom */
+  #components .panel { --p-h: 300px; }
+  .pane { position: absolute; left: 32px; right: 32px; top: 40px; bottom: -1px; border-radius: 10px 10px 0 0; background: #111214; color: #e8eaec;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -24px rgb(0 0 0 / .7); overflow: hidden; z-index: 1; }
+  .pane .code { padding: 18px 20px; }
+  .pane--light { background: #ffffff; }
+  .pane__split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .pane__split > div { padding: 20px; display: grid; align-content: start; gap: 10px; }
+  .pane__split > div:first-child { background: #fff; } .pane__split > div:last-child { background: #000; }
+  .pane__split .lbl { font: 500 13px/1 var(--font-text); color: #5f5f5f; } .pane__split > div:last-child .lbl { color: #a1a1aa; }
+  .pane__split .b--default { --c: #d4d4d8; --on: #11181c; }
+  .pane__split > div:first-child .b--default.b--bordered { color: #11181c; }
+  .pane__split > div:last-child .b--default { --c: #3f3f46; --on: #fff; }
+  .count { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; font: 400 14px/1 var(--font-text); color: #ecedee; }
+  .grid12 { padding: 22px; display: grid; gap: 10px; }
+  /* roadmap: the install frame */
+  .install { background: #111214; color: #e8eaec; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .1); }
+  .install .code { padding: 20px 22px; font-size: 14px; }
+  .install .win__bar { border-color: rgb(255 255 255 / .07); }
+  @media (min-width: 1024px) and (max-width: 1279px) { #components .panel { --p-h: 250px; } }
+  .run { margin-top: var(--s-7); max-width: 628px; }
+  .run .code { padding: 16px 20px; font-size: 14px; }
+  @media (max-width: 1023px) { .win__body { grid-template-columns: minmax(0, 1fr); } .win .code { display: none; } .preview { border-left: 0; } }
+  @media (max-width: 639px) { #components .panel { --p-h: 176px; } .pane { left: 16px; right: 16px; top: 20px; } .preview { padding: 14px; gap: 8px; }
+    .code, .pane .code, .install .code, .run .code { font-size: 12px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; } }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-mega, close close-word, footer footer-statement, rhythm dark-band, buttons tonal, mark wordmark,
+           palette soot-pale-lime (a terminal's near-black with the lime of a passing build), type geist, ground sage, effect painterly-landscape (hero window)
+     moments: letters-assemble in #statement -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Anvil UI</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#components">Components <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">In 0.1</p>
+              <a href="#components">Button<span>Four styles, three sizes</span></a>
+              <a href="#components">Theme<span>Light and dark colours</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Next</p>
+              <a href="#roadmap">Input<span>Text fields with labels</span></a>
+              <a href="#roadmap">Checkbox and Switch<span>On and off controls</span></a>
+              <a href="#roadmap">Modal<span>Dialogs over a view</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#roadmap">Roadmap</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/anvil-gpui/anvil-ui">Star on GitHub</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#components"><span>Version 0.1</span><span class="muted">See the Button</span></a>
+        <h1 id="hero-h">UI components for Rust GPUI apps</h1>
+        <p class="hero__lead">Anvil UI gives desktop apps built on GPUI, the Rust framework behind the Zed editor, themed components with a typed builder API. Free under MIT or Apache-2.0.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/anvil-gpui/anvil-ui">Star on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#roadmap">See the roadmap</a></div>
+      </div>
+      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label="Rust code that builds Anvil UI buttons, beside the buttons it draws in four styles and three colours">
+        <div class="ly-piece win ui" aria-hidden="true">
+          <div class="win__bar"><i></i><i></i><i></i><b>examples/demo.rs</b><span>anvil-ui</span></div>
+          <div class="win__body">
+<pre class="code"><span class="k">use</span> anvil_ui::{<span class="t">Button</span>, <span class="t">Theme</span>, button::*};
+cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="f">dark</span>());
+
+<span class="t">Button</span>::<span class="f">new</span>(<span class="s">"save"</span>, <span class="s">"Save"</span>)
+    .<span class="f">color</span>(<span class="t">Color</span>::<span class="t">Primary</span>)
+    .<span class="f">variant</span>(<span class="t">Variant</span>::<span class="t">Bordered</span>)
+    .<span class="f">on_click</span>(cx.<span class="f">listener</span>(|_, _, _, cx| {
+        cx.<span class="f">notify</span>();
+    }))</pre>
+            <div class="preview">
+              <div class="brow"><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--d">Danger</span></div>
+              <div class="brow"><span class="b b--default b--bordered">Default</span><span class="b b--p b--bordered">Primary</span><span class="b b--d b--bordered">Danger</span></div>
+              <div class="brow"><span class="b b--default b--flat">Default</span><span class="b b--p b--flat">Primary</span><span class="b b--d b--flat">Danger</span></div>
+              <div class="brow"><span class="b b--default b--ghost">Default</span><span class="b b--p b--ghost">Primary</span><span class="b b--d b--ghost">Danger</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="components" aria-labelledby="components-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="components-h">One Button, built the GPUI way. <span class="muted">Four styles, three colours, three sizes.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>Takes styles as typed values</h3>
+            <p>Variant, Color and Size are Rust enums, so a misspelt style fails at compile time.</p>
+            <div class="panel panel--flush" role="img" aria-label="Rust code setting a button's colour, variant and size with enums">
+<div class="pane ui"><pre class="code"><span class="t">Button</span>::<span class="f">new</span>(<span class="s">"delete"</span>, <span class="s">"Delete"</span>)
+    .<span class="f">color</span>(<span class="t">Color</span>::<span class="t">Danger</span>)
+    .<span class="f">variant</span>(<span class="t">Variant</span>::<span class="t">Flat</span>)
+    .<span class="f">size</span>(<span class="t">Size</span>::<span class="t">Sm</span>)
+    .<span class="f">disabled</span>(!can_delete)</pre></div>
+            </div>
+          </article>
+          <article class="card card--row span-6">
+            <h3>Follows one theme</h3>
+            <p>Install Theme::light() or Theme::dark() once as a GPUI global. Every component reads its colours from it.</p>
+            <div class="panel panel--flush" role="img" aria-label="The same three buttons drawn with the light theme and with the dark theme">
+              <div class="pane ui"><div class="pane__split">
+                <div><span class="lbl">Theme::light()</span><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--default b--bordered">Bordered</span></div>
+                <div><span class="lbl">Theme::dark()</span><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--default b--bordered">Bordered</span></div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Handles clicks with listeners</h3>
+          <p>on_click takes a GPUI listener, so a button can change your view's state and call cx.notify().</p>
+          <div class="panel panel--flush" role="img" aria-label="A Click me button with a counter that reads Clicked 3 times, above the listener code">
+            <div class="pane ui">
+              <div class="count"><span class="b b--p">Click me</span><span>Clicked 3 times</span></div>
+<pre class="code">.<span class="f">on_click</span>(cx.<span class="f">listener</span>(|this, _, _, cx| {
+    this.clicks += <span class="s">1</span>;
+    cx.<span class="f">notify</span>();
+}))</pre>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Draws natively on the GPU</h3>
+          <p>Each component is a plain GPUI element: no webview and no extra runtime ship in your binary.</p>
+          <div class="panel panel--flush" role="img" aria-label="Twelve buttons: default, primary and danger in solid, bordered, flat and ghost styles">
+            <div class="pane ui"><div class="grid12">
+              <div class="brow"><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--d">Danger</span></div>
+              <div class="brow"><span class="b b--default b--bordered">Default</span><span class="b b--p b--bordered">Primary</span><span class="b b--d b--bordered">Danger</span></div>
+              <div class="brow"><span class="b b--default b--flat">Default</span><span class="b b--p b--flat">Primary</span><span class="b b--d b--flat">Danger</span></div>
+              <div class="brow"><span class="b b--default b--ghost">Default</span><span class="b b--p b--ghost">Primary</span><span class="b b--d b--ghost">Danger</span></div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="statement" data-moment="letters-assemble" aria-labelledby="statement-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="statement-h">One crate, pure Rust</h2>
+      <p class="mo-la__sub">Anvil UI depends on gpui and nothing else. Add it, install a theme and start placing components in your views.</p>
+      <div class="install ui run" role="img" aria-label="A terminal running the Anvil UI demo with cargo">
+        <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><b>Terminal</b></div>
+<pre class="code" aria-hidden="true"><span class="c">$</span> git clone https://github.com/anvil-gpui/anvil-ui
+<span class="c">$</span> cargo run --example demo
+<span class="c">   Compiling anvil-ui v0.1.0
+    Finished `dev` profile
+     Running `target/debug/examples/demo`</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-h">Questions about Anvil UI</h2></div>
+      <div class="grid grid--top">
+        <div class="faq span-6">
+          <div class="faq__item"><h3>Is Anvil UI on crates.io?</h3><p>Not yet. Add it as a git dependency for now; it will publish as anvil-ui once the API settles.</p></div>
+          <div class="faq__item"><h3>Which GPUI version does Anvil UI need?</h3><p>GPUI 0.3, the current release on crates.io.</p></div>
+          <div class="faq__item"><h3>Which platforms does Anvil UI run on?</h3><p>Every platform GPUI 0.3 supports. Development and testing start on Windows.</p></div>
+          <div class="faq__item"><h3>Is Anvil UI ready for production apps?</h3><p>Not yet. This is version 0.1, and the API will change between releases.</p></div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Is Anvil UI part of Zed?</h3><p>No. Anvil UI is an independent project built on GPUI, which Zed Industries develops.</p></div>
+          <div class="faq__item"><h3>Can the Theme use my brand colours?</h3><p>Yes. Theme is a plain struct of colours: fill one with your brand's and install it with cx.set_global.</p></div>
+          <div class="faq__item"><h3>How do I add a component to Anvil UI?</h3><p>Pick one from the roadmap, open an issue to claim it and send a pull request with a demo.</p></div>
+          <div class="faq__item"><h3>Where do the Button styles come from?</h3><p>They follow HeroUI's MIT-licensed design, redrawn as GPUI elements. Anvil UI is not affiliated with HeroUI.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section ground-inverse" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="roadmap-h">Eight components on the roadmap. <span class="muted">Button ships in 0.1.</span></h2>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Button</span><span class="rows__value">In 0.1</span></li>
+          <li><span class="rows__name">Input</span><span class="rows__value">Next</span></li>
+          <li><span class="rows__name">Checkbox</span><span class="rows__value">Planned</span></li>
+          <li><span class="rows__name">Switch</span><span class="rows__value">Planned</span></li>
+          <li><span class="rows__name">Card</span><span class="rows__value">Planned</span></li>
+          <li><span class="rows__name">Badge</span><span class="rows__value">Planned</span></li>
+          <li><span class="rows__name">Tooltip</span><span class="rows__value">Planned</span></li>
+          <li><span class="rows__name">Modal</span><span class="rows__value">Planned</span></li>
+        </ul>
+        <div class="span-6 start-7 stack-5">
+          <p>Each component lands with its styles, theme colours and a demo you can run with cargo. Until the first crates.io release, add Anvil UI from GitHub.</p>
+          <div class="install ui" role="img" aria-label="A terminal adding gpui and anvil-ui with cargo add, and main.rs installing the dark theme">
+            <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><b>Terminal · src/main.rs</b></div>
+<pre class="code" aria-hidden="true"><span class="c">$</span> cargo add gpui gpui_platform
+<span class="c">$</span> cargo add anvil-ui --git https://github.com/anvil-gpui/anvil-ui
+
+<span class="c">// src/main.rs</span>
+<span class="k">use</span> anvil_ui::<span class="t">Theme</span>;
+
+<span class="f">application</span>().<span class="f">run</span>(|cx: &amp;<span class="k">mut</span> <span class="t">App</span>| {
+    cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="f">dark</span>());
+    <span class="c">// open your window</span>
+});</pre>
+          </div>
+          <a class="link" href="https://github.com/anvil-gpui/anvil-ui/blob/main/examples/demo.rs">Read the demo code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Follow Anvil UI on GitHub</h2><p class="t-lead">Issues and pull requests are open.</p></div>
+        <a class="btn btn--primary" href="https://github.com/anvil-gpui/anvil-ui">Star on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Anvil UI</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Anvil UI</a>
+          <p class="footer__lede">Open-source UI components for GPUI, written in Rust.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Library</h3><ul><li><a href="#components">Components</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/anvil-gpui/anvil-ui">Repository</a></li><li><a href="https://github.com/anvil-gpui/anvil-ui/issues">Issues</a></li><li><a href="https://github.com/anvil-gpui/anvil-ui/blob/main/LICENSE-MIT">License</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Anvil UI contributors. Not affiliated with Zed Industries.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
