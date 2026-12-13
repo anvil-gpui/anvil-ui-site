@@ -131,6 +131,7 @@
   @media (max-width: 639px) { #components .panel { --p-h: 176px; } .pane { left: 16px; right: 16px; top: 20px; } .preview { padding: 14px; gap: 8px; }
     .code, .pane .code, .install .code, .run .code { font-size: 12px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; } }
 </style>
+<link rel="alternate" type="text/plain" href="llms.txt" title="Anvil UI docs for LLMs">
 </head>
 <body>
 <!-- type: software
@@ -343,6 +344,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
           <div class="faq__item"><h3>Is Anvil UI part of Zed?</h3><p>No. Anvil UI is an independent project built on GPUI, which Zed Industries develops.</p></div>
           <div class="faq__item"><h3>Can the Theme use my brand colours?</h3><p>Yes. Theme is a plain struct of colours: fill one with your brand's and install it with cx.set_global.</p></div>
           <div class="faq__item"><h3>How do I add a component to Anvil UI?</h3><p>Open an issue to propose it, then send a pull request with the component, its tests and an example.</p></div>
+          <div class="faq__item"><h3>Can AI coding agents use Anvil UI?</h3><p>Yes. Point them at <a href="llms.txt">llms.txt</a> or <a href="llms-full.txt">llms-full.txt</a>, or install the anvil-ui-mcp server from the repo, which serves each component's API and example over MCP.</p></div>
           <div class="faq__item"><h3>Where do the component styles come from?</h3><p>They follow HeroUI's MIT-licensed design, redrawn as GPUI elements. Anvil UI is not affiliated with HeroUI.</p></div>
         </div>
       </div>
