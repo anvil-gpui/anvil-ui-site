@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anvil UI: UI components for Rust GPUI apps</title>
-<meta name="description" content="Themed, typed components for desktop apps built on GPUI, the Rust UI framework behind Zed. Open source under MIT or Apache-2.0.">
+<meta name="description" content="51 themed, typed components for desktop apps built on GPUI, the Rust UI framework behind Zed: forms, overlays, a command palette, a data grid, a week scheduler and more. Open source under MIT or Apache-2.0.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anvil UI: UI components for Rust GPUI apps">
-<meta property="og:description" content="Themed, typed components for desktop apps built on GPUI.">
+<meta property="og:description" content="51 themed, typed components for desktop apps built on GPUI, from buttons to a data grid and a week scheduler.">
 <meta property="og:image" content="https://anvil-gpui.github.io/anvil-ui-site/share.jpg">
 <meta property="og:url" content="https://anvil-gpui.github.io/anvil-ui-site/">
 <meta name="twitter:card" content="summary_large_image">
@@ -155,8 +155,9 @@
             <div class="menu-col span-3">
               <p class="t-label">Flagship</p>
               <a href="#flagship">Command palette<span>Fuzzy search on Ctrl K</span></a>
-              <a href="#flagship">Data grid<span>100,000 rows, virtualised</span></a>
-              <a href="#flagship">Kanban and Tree<span>Drag and drop, keyboard</span></a>
+              <a href="#flagship">Data grid and Scheduler<span>100,000 rows, drag to plan</span></a>
+              <a href="#flagship">Markdown and Diff<span>Docs and code review views</span></a>
+              <a href="#roadmap">All 19 flagship<span>Ported from React</span></a>
             </div>
           </div>
         </div>
@@ -336,7 +337,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Is Anvil UI part of Zed?</h3><p>No. Anvil UI is an independent project built on GPUI, which Zed Industries develops.</p></div>
           <div class="faq__item"><h3>Can the Theme use my brand colours?</h3><p>Yes. Theme is a plain struct of colours: fill one with your brand's and install it with cx.set_global.</p></div>
-          <div class="faq__item"><h3>How do I add a component to Anvil UI?</h3><p>Pick one from the roadmap, open an issue to claim it and send a pull request with a demo.</p></div>
+          <div class="faq__item"><h3>How do I add a component to Anvil UI?</h3><p>Open an issue to propose it, then send a pull request with the component, its tests and an example.</p></div>
           <div class="faq__item"><h3>Where do the component styles come from?</h3><p>They follow HeroUI's MIT-licensed design, redrawn as GPUI elements. Anvil UI is not affiliated with HeroUI.</p></div>
         </div>
       </div>
@@ -345,7 +346,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
   <section class="section ground-inverse" id="roadmap" aria-labelledby="roadmap-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="roadmap-h">Fifty-one components ship in 0.1. <span class="muted">From forms to a command palette, in one crate.</span></h2>
+        <h2 id="roadmap-h">Fifty-one components ship in 0.1. <span class="muted">From forms to a week scheduler, in one crate.</span></h2>
       </div>
       <div class="grid grid--top">
         <ul class="rows span-6">
@@ -360,8 +361,8 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
           <li><span class="rows__name">Flagship: <span class="muted">Command palette, Autocomplete, Resizable panels, Color picker, Data grid, Toast stack, Kanban, Tree view, Charts, Context menu, Multi-select, Date range picker, Code block, Carousel, Markdown, Diff viewer, Week scheduler, Heatmap, OTP input</span></span><span class="rows__value">19</span></li>
         </ul>
         <div class="span-6 start-7 stack-5">
-          <p>Each component lands with its styles, theme colours and a demo you can run with cargo. Until the first crates.io release, add Anvil UI from GitHub.</p>
-          <div class="install ui" role="img" aria-label="A terminal adding gpui and anvil-ui with cargo add, and main.rs installing the dark theme">
+          <p>Each component lands with its styles, theme colours and a demo you can run with cargo. Until the first crates.io release, add Anvil UI from GitHub. Next on the roadmap: a rich text editor.</p>
+          <div class="install ui" role="img" aria-label="A terminal adding gpui and anvil-ui with cargo add, and main.rs calling anvil_ui::init and installing the dark theme">
             <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><b>Terminal · src/main.rs</b></div>
 <pre class="code" aria-hidden="true"><span class="c">$</span> cargo add gpui gpui_platform
 <span class="c">$</span> cargo add anvil-ui --git https://github.com/anvil-gpui/anvil-ui
@@ -370,6 +371,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
 <span class="k">use</span> anvil_ui::<span class="t">Theme</span>;
 
 <span class="f">application</span>().<span class="f">run</span>(|cx: &amp;<span class="k">mut</span> <span class="t">App</span>| {
+    anvil_ui::<span class="f">init</span>(cx); <span class="c">// key bindings</span>
     cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="f">dark</span>());
     <span class="c">// open your window</span>
 });</pre>
