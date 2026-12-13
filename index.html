@@ -94,6 +94,16 @@
   .pane__split > div:last-child .b--default { --c: #3f3f46; --on: #fff; }
   .count { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; font: 400 14px/1 var(--font-text); color: #ecedee; }
   .grid12 { padding: 22px; display: grid; gap: 10px; }
+  /* small mocks for the theme card */
+  .chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font: 500 12px/1 var(--font-text); color: #006fee; background: color-mix(in srgb, #006fee 18%, transparent); }
+  .sw { display: block; width: 40px; height: 24px; border-radius: 99px; background: #d4d4d8; position: relative; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .sw--on { background: #006fee; } .sw--on::after { left: 19px; }
+  .fld { display: block; height: 34px; padding: 0 12px; border-radius: 10px; font: 400 13px/34px var(--font-text); background: #f4f4f5; color: #11181c; }
+  .pane__split > div:last-child .fld { background: #27272a; color: #ecedee; }
+  .pane__split > div:last-child .chip { color: #66aaf9; background: color-mix(in srgb, #006fee 30%, transparent); }
+  .pane__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 8%; transition: transform .4s ease; }
+  .card:hover .pane__shot { transform: scale(1.03); }
   /* flagship: real demo screenshots */
   .shot { margin: 0; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -24px rgb(0 0 0 / .7); }
   .shot img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
@@ -129,7 +139,7 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Basics</p>
-              <a href="#components">Button<span>Four styles, three sizes</span></a>
+              <a href="#components">One API<span>Builders, enums, listeners</span></a>
               <a href="#components">Theme<span>Light and dark colours</span></a>
               <a href="#roadmap">All 32 basics<span>Forms, overlays, feedback</span></a>
             </div>
@@ -192,27 +202,31 @@ cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="components-h">One Button, built the GPUI way. <span class="muted">Four styles, three colours, three sizes.</span></h2>
+          <h2 id="components-h">Forty-one components, one API. <span class="muted">Builders, enums and listeners work the same way in every one.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row span-6">
             <h3>Takes styles as typed values</h3>
-            <p>Variant, Color and Size are Rust enums, so a misspelt style fails at compile time.</p>
-            <div class="panel panel--flush" role="img" aria-label="Rust code setting a button's colour, variant and size with enums">
-<div class="pane ui"><pre class="code"><span class="t">Button</span>::<span class="f">new</span>(<span class="s">"delete"</span>, <span class="s">"Delete"</span>)
-    .<span class="f">color</span>(<span class="t">Color</span>::<span class="t">Danger</span>)
-    .<span class="f">variant</span>(<span class="t">Variant</span>::<span class="t">Flat</span>)
-    .<span class="f">size</span>(<span class="t">Size</span>::<span class="t">Sm</span>)
-    .<span class="f">disabled</span>(!can_delete)</pre></div>
+            <p>Variant, Color and Size are Rust enums on every component, so a misspelt style fails at compile time.</p>
+            <div class="panel panel--flush" role="img" aria-label="Rust code styling an Input, a Chip and an Alert with enums">
+<div class="pane ui"><pre class="code"><span class="t">Input</span>::<span class="f">new</span>(cx).<span class="f">label</span>(<span class="s">"Email"</span>)
+    .<span class="f">variant</span>(<span class="t">Variant</span>::<span class="t">Bordered</span>)
+
+<span class="t">Chip</span>::<span class="f">new</span>(<span class="s">"rust"</span>, <span class="s">"rust"</span>)
+    .<span class="f">variant</span>(chip::<span class="t">Variant</span>::<span class="t">Flat</span>)
+    .<span class="f">color</span>(chip::<span class="t">Color</span>::<span class="t">Primary</span>)
+
+<span class="t">Alert</span>::<span class="f">new</span>(<span class="s">"Build passed"</span>)
+    .<span class="f">color</span>(alert::<span class="t">Color</span>::<span class="t">Primary</span>)</pre></div>
             </div>
           </article>
           <article class="card card--row span-6">
             <h3>Follows one theme</h3>
             <p>Install Theme::light() or Theme::dark() once as a GPUI global. Every component reads its colours from it.</p>
-            <div class="panel panel--flush" role="img" aria-label="The same three buttons drawn with the light theme and with the dark theme">
+            <div class="panel panel--flush" role="img" aria-label="A button, a chip, a switch and a text field drawn with the light theme and with the dark theme">
               <div class="pane ui"><div class="pane__split">
-                <div><span class="lbl">Theme::light()</span><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--default b--bordered">Bordered</span></div>
-                <div><span class="lbl">Theme::dark()</span><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--default b--bordered">Bordered</span></div>
+                <div><span class="lbl">Theme::light()</span><span class="brow"><span class="b b--p">Save</span><span class="chip">rust</span></span><span class="sw sw--on"></span><span class="fld">Ada Lovelace</span></div>
+                <div><span class="lbl">Theme::dark()</span><span class="brow"><span class="b b--p">Save</span><span class="chip">rust</span></span><span class="sw sw--on"></span><span class="fld">Ada Lovelace</span></div>
               </div></div>
             </div>
           </article>
@@ -220,28 +234,25 @@ cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="
       </div>
       <div class="grid">
         <article class="card card--row span-6">
-          <h3>Handles clicks with listeners</h3>
-          <p>on_click takes a GPUI listener, so a button can change your view's state and call cx.notify().</p>
-          <div class="panel panel--flush" role="img" aria-label="A Click me button with a counter that reads Clicked 3 times, above the listener code">
-            <div class="pane ui">
-              <div class="count"><span class="b b--p">Click me</span><span>Clicked 3 times</span></div>
-<pre class="code">.<span class="f">on_click</span>(cx.<span class="f">listener</span>(|this, _, _, cx| {
-    this.clicks += <span class="s">1</span>;
+          <h3>Keeps state in entities</h3>
+          <p>Stateful parts such as Select, Data grid and Command palette are GPUI entities that emit typed events you subscribe to.</p>
+          <div class="panel panel--flush" role="img" aria-label="Rust code creating a DataGrid entity and subscribing to its selection events">
+<div class="pane ui"><pre class="code"><span class="k">let</span> grid = cx.<span class="f">new</span>(|cx| <span class="t">DataGrid</span>::<span class="f">new</span>(cx)
+    .<span class="f">column</span>(<span class="t">Column</span>::<span class="f">new</span>(<span class="s">"name"</span>, <span class="s">"Name"</span>))
+    .<span class="f">rows</span>(rows));
+
+cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
+    <span class="k">let</span> <span class="t">DataGridEvent</span>::<span class="t">SelectionChange</span>(rows) = e;
+    this.selected = rows.<span class="f">len</span>();
     cx.<span class="f">notify</span>();
-}))</pre>
-            </div>
+}).<span class="f">detach</span>();</pre></div>
           </div>
         </article>
         <article class="card card--row span-6">
           <h3>Draws natively on the GPU</h3>
           <p>Each component is a plain GPUI element: no webview and no extra runtime ship in your binary.</p>
-          <div class="panel panel--flush" role="img" aria-label="Twelve buttons: default, primary and danger in solid, bordered, flat and ghost styles">
-            <div class="pane ui"><div class="grid12">
-              <div class="brow"><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--d">Danger</span></div>
-              <div class="brow"><span class="b b--default b--bordered">Default</span><span class="b b--p b--bordered">Primary</span><span class="b b--d b--bordered">Danger</span></div>
-              <div class="brow"><span class="b b--default b--flat">Default</span><span class="b b--p b--flat">Primary</span><span class="b b--d b--flat">Danger</span></div>
-              <div class="brow"><span class="b b--default b--ghost">Default</span><span class="b b--p b--ghost">Primary</span><span class="b b--d b--ghost">Danger</span></div>
-            </div></div>
+          <div class="panel panel--flush" role="img" aria-label="The Anvil UI demo app showing avatars, spinners, a progress bar, radio buttons, a slider and a select">
+            <div class="pane ui"><img class="pane__shot" src="assets/img/demo-more.jpg" width="1650" height="950" loading="lazy" alt=""></div>
           </div>
         </article>
       </div>
@@ -300,7 +311,7 @@ cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="
           <div class="faq__item"><h3>Is Anvil UI part of Zed?</h3><p>No. Anvil UI is an independent project built on GPUI, which Zed Industries develops.</p></div>
           <div class="faq__item"><h3>Can the Theme use my brand colours?</h3><p>Yes. Theme is a plain struct of colours: fill one with your brand's and install it with cx.set_global.</p></div>
           <div class="faq__item"><h3>How do I add a component to Anvil UI?</h3><p>Pick one from the roadmap, open an issue to claim it and send a pull request with a demo.</p></div>
-          <div class="faq__item"><h3>Where do the Button styles come from?</h3><p>They follow HeroUI's MIT-licensed design, redrawn as GPUI elements. Anvil UI is not affiliated with HeroUI.</p></div>
+          <div class="faq__item"><h3>Where do the component styles come from?</h3><p>They follow HeroUI's MIT-licensed design, redrawn as GPUI elements. Anvil UI is not affiliated with HeroUI.</p></div>
         </div>
       </div>
     </div>
