@@ -117,8 +117,8 @@
   .shot { margin: 0; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -24px rgb(0 0 0 / .7); }
   .shot img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
   .shot:hover img { transform: scale(1.02); }
-  .flag-list { columns: 4 220px; column-gap: var(--s-6, 32px); margin: 0; padding: 0; list-style: none; }
-  .flag-list li { break-inside: avoid; padding: 8px 0; border-top: 1px solid var(--line, rgb(255 255 255 / .1)); }
+  .flag-list { columns: 5 200px; column-gap: var(--s-6, 32px); margin: 0; padding: 0; list-style: none; }
+  .flag-list li { break-inside: avoid; padding: 6px 0; border-top: 1px solid var(--line, rgb(255 255 255 / .1)); }
   .flag-list b { display: block; font-weight: 500; } .flag-list span { color: var(--muted); font-size: 14px; }
   /* roadmap: the install frame */
   .install { background: #111214; color: #e8eaec; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .1); }
@@ -177,7 +177,7 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#components"><span>Version 0.1</span><span class="muted">Forty-six components</span></a>
+        <a class="pill" href="#components"><span>Version 0.1</span><span class="muted">Fifty-one components</span></a>
         <h1 id="hero-h">UI components for Rust GPUI apps</h1>
         <p class="hero__lead">Anvil UI gives desktop apps built on GPUI, the Rust framework behind the Zed editor, themed components with a typed builder API. Free under MIT or Apache-2.0.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/anvil-gpui/anvil-ui">Star on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#roadmap">See the roadmap</a></div>
@@ -217,7 +217,7 @@ palette.<span class="f">update</span>(cx, |p, cx| p.<span class="f">toggle</span
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="components-h">Forty-six components, one API. <span class="muted">Builders, enums and listeners work the same way in every one.</span></h2>
+          <h2 id="components-h">Fifty-one components, one API. <span class="muted">Builders, enums and listeners work the same way in every one.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row span-6">
@@ -277,11 +277,11 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
   <section class="section" id="flagship" aria-labelledby="flagship-h">
     <div class="wrap stack-6">
       <div class="section-head">
-        <h2 id="flagship-h">Fourteen flagship components, ported from React.</h2>
+        <h2 id="flagship-h">Nineteen flagship components, ported from React.</h2>
       </div>
       <div class="grid">
         <figure class="shot span-4"><img src="assets/img/demo-boards.jpg" width="1650" height="970" loading="lazy" alt="Anvil UI demo window with a file tree, an area chart and a bar chart, a data grid sorted by amount with four rows selected, and a three-column Kanban board"></figure>
-        <figure class="shot span-4"><img src="assets/img/demo-flagship.jpg" width="1650" height="970" loading="lazy" alt="Anvil UI demo window with a command palette button, an autocomplete field, a colour picker and resizable IDE-style panels"></figure>
+        <figure class="shot span-4"><img src="assets/img/demo-planner.jpg" width="1641" height="932" loading="lazy" alt="Anvil UI demo window with a week scheduler showing standups and meetings, a six-month activity heatmap and a six-digit verification code"></figure>
         <figure class="shot span-4"><img src="assets/img/demo-content.jpg" width="1641" height="932" loading="lazy" alt="Anvil UI demo window with an open context menu, a multi-select with Rust and GPUI chips, a date range of Dec 15 to Jan 8, a gradient carousel and a highlighted Rust code block"></figure>
       </div>
       <ul class="flag-list">
@@ -299,6 +299,11 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
         <li><b>Date range picker</b><span>Two months, hover preview and presets, like react-day-picker</span></li>
         <li><b>Code block</b><span>Rust, TOML, JSON and shell highlighting with copy, like Shiki</span></li>
         <li><b>Carousel</b><span>Drag to snap, loop and autoplay, like Embla</span></li>
+        <li><b>Markdown</b><span>Lists, tables and highlighted code, like react-markdown</span></li>
+        <li><b>Diff viewer</b><span>Unified or split, like react-diff-viewer</span></li>
+        <li><b>Week scheduler</b><span>Drag to move, resize and create, like react-big-calendar</span></li>
+        <li><b>Heatmap</b><span>A year of activity with hover counts</span></li>
+        <li><b>OTP input</b><span>Grouped code slots with paste, like input-otp</span></li>
       </ul>
     </div>
   </section>
@@ -340,7 +345,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
   <section class="section ground-inverse" id="roadmap" aria-labelledby="roadmap-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="roadmap-h">Forty-six components ship in 0.1. <span class="muted">From forms to a command palette, in one crate.</span></h2>
+        <h2 id="roadmap-h">Fifty-one components ship in 0.1. <span class="muted">From forms to a command palette, in one crate.</span></h2>
       </div>
       <div class="grid grid--top">
         <ul class="rows span-6">
@@ -352,7 +357,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
           <li><span class="rows__name">Feedback: <span class="muted">Alert, Progress, Spinner, Skeleton, Toast</span></span><span class="rows__value">5</span></li>
           <li><span class="rows__name">Overlays: <span class="muted">Modal, Drawer, Popover, Tooltip</span></span><span class="rows__value">4</span></li>
           <li><span class="rows__name">Display: <span class="muted">Avatar, Badge, Chip, Kbd</span></span><span class="rows__value">4</span></li>
-          <li><span class="rows__name">Flagship: <span class="muted">Command palette, Autocomplete, Resizable panels, Color picker, Data grid, Toast stack, Kanban, Tree view, Charts, Context menu, Multi-select, Date range picker, Code block, Carousel</span></span><span class="rows__value">14</span></li>
+          <li><span class="rows__name">Flagship: <span class="muted">Command palette, Autocomplete, Resizable panels, Color picker, Data grid, Toast stack, Kanban, Tree view, Charts, Context menu, Multi-select, Date range picker, Code block, Carousel, Markdown, Diff viewer, Week scheduler, Heatmap, OTP input</span></span><span class="rows__value">19</span></li>
         </ul>
         <div class="span-6 start-7 stack-5">
           <p>Each component lands with its styles, theme colours and a demo you can run with cargo. Until the first crates.io release, add Anvil UI from GitHub.</p>
