@@ -94,6 +94,15 @@
   .pane__split > div:last-child .b--default { --c: #3f3f46; --on: #fff; }
   .count { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; font: 400 14px/1 var(--font-text); color: #ecedee; }
   .grid12 { padding: 22px; display: grid; gap: 10px; }
+  /* hero: command palette mock */
+  .cmdk { background: #18181b; border-radius: 12px; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 18px 40px -16px rgb(0 0 0 / .8); padding: 6px; font: 400 13px/1 var(--font-text); color: #ecedee; }
+  .cmdk__in { background: #27272a; border-radius: 9px; padding: 11px 12px; display: flex; align-items: center; }
+  .cmdk__in i { display: inline-block; width: 1.5px; height: 15px; margin-left: 1px; background: #006fee; }
+  .cmdk__g { padding: 12px 10px 6px; font-size: 11px; font-weight: 500; color: #a1a1aa; }
+  .cmdk__r { display: flex; align-items: center; gap: 4px; padding: 9px 10px; border-radius: 8px; }
+  .cmdk__r span { flex: 1; } .cmdk__r--on { background: #27272a; }
+  .cmdk mark { background: none; color: #66aaf9; font-weight: 500; }
+  .cmdk kbd { font: 500 11px/1 var(--font-text); padding: 4px 6px; border-radius: 6px; background: rgb(63 63 70 / .5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
   /* small mocks for the theme card */
   .chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font: 500 12px/1 var(--font-text); color: #006fee; background: color-mix(in srgb, #006fee 18%, transparent); }
   .sw { display: block; width: 40px; height: 24px; border-radius: 99px; background: #d4d4d8; position: relative; }
@@ -173,24 +182,30 @@
         <p class="hero__lead">Anvil UI gives desktop apps built on GPUI, the Rust framework behind the Zed editor, themed components with a typed builder API. Free under MIT or Apache-2.0.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/anvil-gpui/anvil-ui">Star on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#roadmap">See the roadmap</a></div>
       </div>
-      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label="Rust code that builds Anvil UI buttons, beside the buttons it draws in four styles and three colours">
+      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label="Rust code that builds an Anvil UI command palette, beside the palette it draws: a search for tog matching three Toggle commands, with keyboard shortcuts">
         <div class="ly-piece win ui" aria-hidden="true">
           <div class="win__bar"><i></i><i></i><i></i><b>examples/demo.rs</b><span>anvil-ui</span></div>
           <div class="win__body">
-<pre class="code"><span class="k">use</span> anvil_ui::{<span class="t">Button</span>, <span class="t">Theme</span>, button::*};
-cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="f">dark</span>());
+<pre class="code"><span class="k">use</span> anvil_ui::{<span class="t">Command</span>, <span class="t">CommandItem</span>};
 
-<span class="t">Button</span>::<span class="f">new</span>(<span class="s">"save"</span>, <span class="s">"Save"</span>)
-    .<span class="f">color</span>(<span class="t">Color</span>::<span class="t">Primary</span>)
-    .<span class="f">variant</span>(<span class="t">Variant</span>::<span class="t">Bordered</span>)
-    .<span class="f">on_click</span>(cx.<span class="f">listener</span>(|_, _, _, cx| {
-        cx.<span class="f">notify</span>();
-    }))</pre>
+<span class="k">let</span> palette = cx.<span class="f">new</span>(|cx| <span class="t">Command</span>::<span class="f">new</span>(cx)
+    .<span class="f">group</span>(<span class="s">"Suggestions"</span>, <span class="f">vec!</span>[
+        <span class="t">CommandItem</span>::<span class="f">new</span>(<span class="s">"new"</span>, <span class="s">"New file"</span>)
+            .<span class="f">shortcut</span>(<span class="s">"ctrl n"</span>),
+        <span class="t">CommandItem</span>::<span class="f">new</span>(<span class="s">"theme"</span>, <span class="s">"Toggle theme"</span>),
+    ]));
+
+<span class="c">// ctrl-k toggles it</span>
+palette.<span class="f">update</span>(cx, |p, cx| p.<span class="f">toggle</span>(window, cx));</pre>
             <div class="preview">
-              <div class="brow"><span class="b b--default">Default</span><span class="b b--p">Primary</span><span class="b b--d">Danger</span></div>
-              <div class="brow"><span class="b b--default b--bordered">Default</span><span class="b b--p b--bordered">Primary</span><span class="b b--d b--bordered">Danger</span></div>
-              <div class="brow"><span class="b b--default b--flat">Default</span><span class="b b--p b--flat">Primary</span><span class="b b--d b--flat">Danger</span></div>
-              <div class="brow"><span class="b b--default b--ghost">Default</span><span class="b b--p b--ghost">Primary</span><span class="b b--d b--ghost">Danger</span></div>
+              <div class="cmdk">
+                <div class="cmdk__in">tog<i></i></div>
+                <div class="cmdk__g">Suggestions</div>
+                <div class="cmdk__r cmdk__r--on"><span><mark>Tog</mark>gle theme</span></div>
+                <div class="cmdk__r"><span><mark>Tog</mark>gle sidebar</span><kbd>Ctrl</kbd><kbd>B</kbd></div>
+                <div class="cmdk__g">Settings</div>
+                <div class="cmdk__r"><span><mark>Tog</mark>gle word wrap</span><kbd>Alt</kbd><kbd>Z</kbd></div>
+              </div>
             </div>
           </div>
         </div>
