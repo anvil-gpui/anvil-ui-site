@@ -94,6 +94,13 @@
   .pane__split > div:last-child .b--default { --c: #3f3f46; --on: #fff; }
   .count { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; font: 400 14px/1 var(--font-text); color: #ecedee; }
   .grid12 { padding: 22px; display: grid; gap: 10px; }
+  /* flagship: real demo screenshots */
+  .shot { margin: 0; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -24px rgb(0 0 0 / .7); }
+  .shot img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
+  .shot:hover img { transform: scale(1.02); }
+  .flag-list { columns: 3 220px; column-gap: var(--s-6, 32px); margin: 0; padding: 0; list-style: none; }
+  .flag-list li { break-inside: avoid; padding: 10px 0; border-top: 1px solid var(--line, rgb(255 255 255 / .1)); }
+  .flag-list b { display: block; font-weight: 500; } .flag-list span { color: var(--muted); font-size: 14px; }
   /* roadmap: the install frame */
   .install { background: #111214; color: #e8eaec; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .1); }
   .install .code { padding: 20px 22px; font-size: 14px; }
@@ -121,15 +128,16 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
-              <p class="t-label">In 0.1</p>
+              <p class="t-label">Basics</p>
               <a href="#components">Button<span>Four styles, three sizes</span></a>
               <a href="#components">Theme<span>Light and dark colours</span></a>
+              <a href="#roadmap">All 32 basics<span>Forms, overlays, feedback</span></a>
             </div>
             <div class="menu-col span-3">
-              <p class="t-label">Next</p>
-              <a href="#roadmap">Input<span>Text fields with labels</span></a>
-              <a href="#roadmap">Checkbox and Switch<span>On and off controls</span></a>
-              <a href="#roadmap">Modal<span>Dialogs over a view</span></a>
+              <p class="t-label">Flagship</p>
+              <a href="#flagship">Command palette<span>Fuzzy search on Ctrl K</span></a>
+              <a href="#flagship">Data grid<span>100,000 rows, virtualised</span></a>
+              <a href="#flagship">Kanban and Tree<span>Drag and drop, keyboard</span></a>
             </div>
           </div>
         </div>
@@ -237,6 +245,29 @@ cx.<span class="f">set_global</span>(<span class="t">Theme</span>::<span class="
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="flagship" aria-labelledby="flagship-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="flagship-h">Nine flagship components, ported from React. <span class="muted">A command palette, a 100,000-row data grid and drag and drop, all in Rust.</span></h2>
+      </div>
+      <div class="grid">
+        <figure class="shot span-6"><img src="assets/img/demo-boards.jpg" width="1650" height="970" loading="lazy" alt="Anvil UI demo window with a file tree, an area chart and a bar chart, a data grid sorted by amount with four rows selected, and a three-column Kanban board"></figure>
+        <figure class="shot span-6"><img src="assets/img/demo-flagship.jpg" width="1650" height="970" loading="lazy" alt="Anvil UI demo window with a command palette button, an autocomplete field, a colour picker and resizable IDE-style panels"></figure>
+      </div>
+      <ul class="flag-list">
+        <li><b>Command palette</b><span>Fuzzy search, groups and shortcuts, like cmdk</span></li>
+        <li><b>Data grid</b><span>100,000 rows, sorting and range select, like TanStack Table</span></li>
+        <li><b>Kanban board</b><span>Native drag and drop between columns, like dnd-kit</span></li>
+        <li><b>Tree view</b><span>Virtualised, with arrow-key navigation, like react-arborist</span></li>
+        <li><b>Toast stack</b><span>Stacked cards that spread on hover, like Sonner</span></li>
+        <li><b>Charts</b><span>Line, area and bar with hover tooltips, like Recharts</span></li>
+        <li><b>Autocomplete</b><span>Match highlighting and keyboard picks</span></li>
+        <li><b>Resizable panels</b><span>Nested split panes, like react-resizable-panels</span></li>
+        <li><b>Color picker</b><span>Saturation square, hue strip and hex, like react-colorful</span></li>
+      </ul>
     </div>
   </section>
 
