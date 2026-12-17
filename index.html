@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anvil UI: UI components for Rust GPUI apps</title>
-<meta name="description" content="66 themed, typed components for desktop apps built on GPUI, the Rust UI framework behind Zed: forms, overlays, a command palette, a data grid, a week scheduler and more. Open source under MIT or Apache-2.0.">
+<meta name="description" content="70 themed, typed components for desktop apps built on GPUI, the Rust UI framework behind Zed: forms, overlays, a command palette, a data grid, a week scheduler and more. Open source under MIT or Apache-2.0.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anvil UI: UI components for Rust GPUI apps">
-<meta property="og:description" content="66 themed, typed components for desktop apps built on GPUI, from buttons to a data grid and a week scheduler.">
+<meta property="og:description" content="70 themed, typed components for desktop apps built on GPUI, from buttons to a data grid and a week scheduler.">
 <meta property="og:image" content="https://anvil-gpui.github.io/anvil-ui-site/share.jpg">
 <meta property="og:url" content="https://anvil-gpui.github.io/anvil-ui-site/">
 <meta name="twitter:card" content="summary_large_image">
@@ -179,7 +179,7 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#components"><span>Version 0.1</span><span class="muted">Sixty-six components</span></a>
+        <a class="pill" href="#components"><span>Version 0.1</span><span class="muted">Seventy components</span></a>
         <h1 id="hero-h">UI components for Rust GPUI apps</h1>
         <p class="hero__lead">Anvil UI gives desktop apps built on GPUI, the Rust framework behind the Zed editor, themed components with a typed builder API. Free under MIT or Apache-2.0.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/anvil-gpui/anvil-ui">Star on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#roadmap">See the roadmap</a></div>
@@ -219,7 +219,7 @@ palette.<span class="f">update</span>(cx, |p, cx| p.<span class="f">toggle</span
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="components-h">Sixty-six components, one API. <span class="muted">Builders, enums and listeners work the same way in every one.</span></h2>
+          <h2 id="components-h">Seventy components, one API. <span class="muted">Builders, enums and listeners work the same way in every one.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row span-6">
@@ -279,7 +279,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
   <section class="section" id="flagship" aria-labelledby="flagship-h">
     <div class="wrap stack-6">
       <div class="section-head">
-        <h2 id="flagship-h">Thirty-four flagship components, ported from React.</h2>
+        <h2 id="flagship-h">Thirty-eight flagship components, ported from React.</h2>
       </div>
       <div class="grid">
         <figure class="shot span-6"><img src="assets/img/demo-boards.jpg" width="1650" height="970" loading="lazy" alt="Anvil UI demo window with a file tree, an area chart and a bar chart, a data grid sorted by amount with four rows selected, and a three-column Kanban board"></figure>
@@ -287,6 +287,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
         <figure class="shot span-6"><img src="assets/img/demo-shell.jpg" width="1650" height="975" loading="lazy" alt="Anvil UI demo window with an app sidebar, a File Edit View menubar, a three-step signup stepper, a sortable task list, a file dropzone with an upload in progress and a vertical order timeline"></figure>
         <figure class="shot span-6"><img src="assets/img/demo-site.jpg" width="1650" height="975" loading="lazy" alt="Anvil UI demo window with a website navigation bar, a release timeline, a quantity number input set to 4, a four-and-a-half star rating and a profile hover card opened under an @anvil-gpui link"></figure>
         <figure class="shot span-12"><img src="assets/img/demo-tools.jpg" width="1650" height="975" loading="lazy" alt="Anvil UI demo window with a Day Week Month Year segmented control, a time picker at 11:45, an image cropper framing a screenshot, a collapsible JSON tree of users and paging metadata, and a terminal pane with a coloured cargo build log"></figure>
+        <figure class="shot span-12"><img src="assets/img/demo-planning.jpg" width="1650" height="975" loading="lazy" alt="Anvil UI demo window with a tags input holding gpui and rust, a virtual list of 100,000 rows, a Gantt chart with dependency arrows and a milestone, and a December month view with event pills"></figure>
       </div>
       <ul class="flag-list">
         <li><b>Command palette</b><span>Fuzzy search, groups and shortcuts, like cmdk</span></li>
@@ -323,6 +324,10 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
         <li><b>JSON viewer</b><span>Collapsible tree with typed colours and paths, like react-json-view</span></li>
         <li><b>Segmented control</b><span>A sliding thumb with keyboard moves, like Mantine</span></li>
         <li><b>Time picker</b><span>Typed segments, 12 or 24 hours and a scroll dropdown, like HeroUI</span></li>
+        <li><b>Month view</b><span>A full month grid with event pills and +N more, like FullCalendar</span></li>
+        <li><b>Gantt chart</b><span>Draggable bars, progress, milestones and dependency arrows, like frappe-gantt</span></li>
+        <li><b>Tags input</b><span>Enter or comma commits a chip, with suggestions and a limit, like Mantine</span></li>
+        <li><b>Virtual list</b><span>100,000 rows with keyboard selection and scroll-to, like TanStack Virtual</span></li>
       </ul>
     </div>
   </section>
@@ -365,7 +370,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
   <section class="section ground-inverse" id="roadmap" aria-labelledby="roadmap-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="roadmap-h">Sixty-six components ship in 0.1. <span class="muted">From forms to a week scheduler, in one crate.</span></h2>
+        <h2 id="roadmap-h">Seventy components ship in 0.1. <span class="muted">From forms to a week scheduler, in one crate.</span></h2>
       </div>
       <div class="grid grid--top">
         <ul class="rows span-6">
@@ -377,7 +382,7 @@ cx.<span class="f">subscribe</span>(&amp;grid, |this, _, e, cx| {
           <li><span class="rows__name">Feedback: <span class="muted">Alert, Progress, Spinner, Skeleton, Toast</span></span><span class="rows__value">5</span></li>
           <li><span class="rows__name">Overlays: <span class="muted">Modal, Drawer, Popover, Tooltip</span></span><span class="rows__value">4</span></li>
           <li><span class="rows__name">Display: <span class="muted">Avatar, Badge, Chip, Kbd</span></span><span class="rows__value">4</span></li>
-          <li><span class="rows__name">Flagship: <span class="muted">Command palette, Autocomplete, Resizable panels, Color picker, Data grid, Toast stack, Kanban, Tree view, Charts, Context menu, Multi-select, Date range picker, Code block, Carousel, Markdown, Diff viewer, Week scheduler, Heatmap, OTP input, Sidebar, Menubar, File dropzone, Stepper, Sortable list, Timeline, Number input, Rating, Hover card, Navigation menu, Image cropper, Terminal view, JSON viewer, Segmented control, Time picker</span></span><span class="rows__value">34</span></li>
+          <li><span class="rows__name">Flagship: <span class="muted">Command palette, Autocomplete, Resizable panels, Color picker, Data grid, Toast stack, Kanban, Tree view, Charts, Context menu, Multi-select, Date range picker, Code block, Carousel, Markdown, Diff viewer, Week scheduler, Heatmap, OTP input, Sidebar, Menubar, File dropzone, Stepper, Sortable list, Timeline, Number input, Rating, Hover card, Navigation menu, Image cropper, Terminal view, JSON viewer, Segmented control, Time picker, Month view, Gantt chart, Tags input, Virtual list</span></span><span class="rows__value">38</span></li>
         </ul>
         <div class="span-6 start-7 stack-5">
           <p>Each component lands with its styles, theme colours and a demo you can run with cargo. Until the first crates.io release, add Anvil UI from GitHub. Next on the roadmap: a rich text editor.</p>
