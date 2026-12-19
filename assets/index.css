@@ -1153,3 +1153,16 @@ i.k{color:#66aaf9}i.t{color:#ff9cc0}i.f{color:#e4e4e7}i.s{color:#9fdcbc}i.n{colo
 @media (prefers-reduced-motion:reduce){
   .pv *,.pv *::before,.pv *::after{animation:none !important}
 }
+
+/* chat, donut, node graph, tour */
+.pv .pv-ch-u{align-self:flex-end;padding:5px 11px;border-radius:13px;background:#006fee;color:#fff}
+.pv .pv-ch-k{padding:0 3px;border-radius:4px;background:#27272a;font-size:11px}
+.pv .pv-dnl{font-size:11px;gap:5px}
+.pv .pv-dnl div{display:flex;align-items:center;gap:6px}
+.pv .pv-dnl i{width:7px;height:7px;border-radius:50%}
+.pv .pv-dnl span{margin-left:auto;padding-left:14px;color:#a1a1aa}
+.pv .pv-ng{max-width:100%}
+.pv .pv-ng text{fill:#ecedee;font:500 8.5px var(--sans)}
+.pv .pv-tr-h{padding:2px;border:2px solid #006fee;border-radius:11px}
+.pv .pv-tr-p{display:flex;flex-direction:column;gap:2px;width:210px;padding:6px 10px;border-radius:11px;border:1px solid #27272a;background:#18181b}
+.pv .pv-tr-p div{display:flex;align-items:center;gap:5px;margin-top:3px}

@@ -4,7 +4,7 @@ var STEPS = [
 		id: "new",
 		label: "cargo new",
 		title: "Scroll, and a Rust desktop app builds itself.",
-		text: "Anvil UI is 70 themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.",
+		text: "Anvil UI is 75 themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.",
 		pane: "term"
 	},
 	{
@@ -1278,7 +1278,7 @@ var P = {
 <div class="pv-acc-i"><div class="pv-acc-h">Does it theme?${ic("right")}</div></div>
 <div class="pv-acc-i"><div class="pv-acc-h">Is it free?${ic("right")}</div></div></div>`,
 	alert: () => `<div class="pv-c pv-w" style="gap:7px">
-<div class="pv-al"><span class="pv-al-ic">i</span><div style="min-width:0"><b>Build passed</b><span class="pv-el">All 70 components compiled.</span></div>${ic("x", "pv-x")}</div>
+<div class="pv-al"><span class="pv-al-ic">i</span><div style="min-width:0"><b>Build passed</b><span class="pv-el">All 75 components compiled.</span></div>${ic("x", "pv-x")}</div>
 <div class="pv-al pv-d"><span class="pv-al-ic">!</span><div style="min-width:0"><b>Deploy failed</b><span class="pv-el">Retrying in 30 seconds.</span></div>${ic("x", "pv-x")}</div></div>`,
 	autocomplete: () => `<div class="pv-c pv-w" style="gap:5px">
 <div class="pv-in pv-foc">${ic("search")}<span>Ca<i class="pv-caret"></i></span></div>
@@ -1302,7 +1302,7 @@ var P = {
 <div class="pv-card-b">This removes anvil-ui and every build it produced.</div>
 <div class="pv-card-f">${btn("Cancel", "pv-sm pv-g")}${btn("Delete", "pv-sm pv-d")}</div></div>`,
 	carousel: () => `<div class="pv-car pv-w2"><div class="pv-car-v"><div class="pv-car-t">
-<div class="pv-car-s"><b>70 components</b><span>From Button to Virtual list</span></div>
+<div class="pv-car-s"><b>75 components</b><span>From Button to Virtual list</span></div>
 <div class="pv-car-s"><b>One theme</b><span>Dark and light</span></div></div>
 <span class="pv-car-a" style="left:6px">${ic("left")}</span><span class="pv-car-a" style="right:6px">${ic("right")}</span></div>
 <div class="pv-car-dots"><i class="pv-on"></i><i></i><i></i></div></div>`,
@@ -1387,6 +1387,43 @@ ${btn(`Actions ${ic("chev")}`, "pv-o")}
 	dropzone: () => `<div class="pv-c pv-w" style="gap:6px">
 <div class="pv-dz">${ic("upload")}<b>Drop files or click to browse</b><span class="pv-hint">Up to 5 files, 10 MB each</span></div>
 <div class="pv-file">${ic("file")}<span class="pv-el">demo.png</span><span class="pv-sp"></span><span class="pv-mu" style="font-size:10.5px">64.0 KB</span>${ic("x")}<u></u></div></div>`,
+	chat: () => `<div class="pv-c pv-w" style="gap:8px"><div class="pv-ch-u">Explain borrowing</div>
+<div class="pv-ch-a">A reference <b>borrows</b> a value without taking <span class="pv-m pv-ch-k">ownership</span>.<i class="pv-caret"></i></div>
+<div class="pv-r pv-nw"><span class="pv-in pv-sp"><span class="pv-ph">Message</span></span>${btn("Stop", "pv-d")}</div></div>`,
+	donut: () => `<div class="pv-r pv-nw" style="gap:16px"><svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke-width="16">
+<g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" pathLength="100" stroke="#478be9" stroke-dasharray="42 58"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#28bd53" stroke-dasharray="31 69" stroke-dashoffset="-43"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#f48825" stroke-dasharray="14 86" stroke-dashoffset="-75"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#b364d8" stroke-dasharray="9 91" stroke-dashoffset="-90"/></g>
+<text x="50" y="55" text-anchor="middle" fill="#ecedee" stroke="none" font-size="15" font-weight="700">9,770</text></svg>
+<div class="pv-c pv-dnl">${[
+		[
+			"#478be9",
+			"Direct",
+			"43%"
+		],
+		[
+			"#28bd53",
+			"Search",
+			"32%"
+		],
+		[
+			"#f48825",
+			"Referral",
+			"15%"
+		],
+		[
+			"#b364d8",
+			"Social",
+			"10%"
+		]
+	].map(([c, l, p]) => `<div><i style="background:${c}"></i>${l}<span>${p}</span></div>`).join("")}</div></div>`,
+	hotkey: () => `<div class="pv-c pv-w"><span class="pv-lbl">Open palette</span><div class="pv-in"><span class="pv-r pv-nw" style="gap:4px">${kbd("Ctrl", "Shift", "P")}</span><span class="pv-sp"></span>${ic("x")}</div>
+<div class="pv-in" style="border-color:#006fee;color:#4b9bff">Press keys...</div></div>`,
+	node_graph: () => {
+		const node = (x, y, t, a, i, o) => `<g transform="translate(${x} ${y})"><rect width="72" height="34" rx="5" fill="#18181b" stroke="#27272a"/><path d="M0 14V5a5 5 0 015-5h62a5 5 0 015 5v9z" fill="${a}" opacity=".35"/><text x="7" y="10.5">${t}</text>${i ? "<circle cy=\"24\" r=\"3.5\" fill=\"#3f3f46\"/>" : ""}${o ? `<circle cx="72" cy="24" r="3.5" fill="${a}"/>` : ""}</g>`;
+		return `<svg class="pv-ng" viewBox="0 0 280 112" width="280" height="112"><g fill="none" stroke="#a1a1aa" stroke-width="1.5"><path d="M74 59C90 59 88 30 104 30M74 59C90 59 88 94 104 94M176 30C192 30 190 59 206 59M176 94C192 94 190 69 206 59"/></g>
+${node(2, 35, "Load", "#4b9bff", false, true)}${node(104, 6, "Blur", "#17c964", true, true)}${node(104, 70, "Sharpen", "#17c964", true, true)}${node(206, 35, "Blend", "#f48825", true, false)}</svg>`;
+	},
+	tour: () => `<div class="pv-c pv-w" style="align-items:center;gap:7px"><div class="pv-tr-h">${btn("Share", "pv-p pv-sm")}</div>
+<div class="pv-tr-p"><b>Share</b><span class="pv-hint">Invite teammates to this board.</span><div><span class="pv-hint">2 of 4</span><span class="pv-sp"></span>${btn("Back", "pv-f pv-sm")}${btn("Next", "pv-p pv-sm")}</div></div></div>`,
 	gantt: () => `<div class="pv-gt pv-w2"><div class="pv-gt-l"><div class="pv-gt-hd">Task</div><div>Research</div><div>Design</div><div>&#9670; Sign-off</div><div>Build</div></div>
 <div class="pv-gt-t"><div class="pv-gt-row pv-gt-hd"><span>Dec 2026</span><span>14&ndash;23</span></div><div class="pv-gt-row"></div><div class="pv-gt-row"></div><div class="pv-gt-row"></div><div class="pv-gt-row"></div>
 <i class="pv-gt-we" style="left:50%;width:20%"></i>
@@ -2119,7 +2156,7 @@ function renderCards() {
 	const none = $(".none", cards);
 	none.hidden = rank.size > 0;
 	none.textContent = `Nothing matches "${query}". Try fewer letters.`;
-	$(".count").textContent = query || kind ? `${rank.size} of 70 match` : "70 components";
+	$(".count").textContent = query || kind ? `${rank.size} of 75 match` : "75 components";
 }
 cards.addEventListener("click", (e) => {
 	const b = e.target.closest("[data-api]");
