@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anvil UI, built one scroll at a time</title>
+<meta name="claude:search" content="A scroll story website for Anvil UI, a Rust component library for GPUI. As you scroll, a real main.rs grows from cargo new to a full desktop app shell with a sidebar, data grid, chart, toasts and command palette, shown beside a live dark-themed app window. Below it are a searchable index of all 70 components, install steps and setup for AI coding agents. Like a scrollytelling product page or an interactive tutorial.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h17c0 4 3 6 7 6v2c-3 0-5 1-6 3l2 5H8l2-5c-1-2-3-3-6-3z" fill="currentColor"/></svg>
+    <span>Anvil UI</span><em>0.1</em><span class="sr">, back to the top</span>
+  </a>
+  <nav class="links scroll" aria-label="Sections">
+    <a href="#story">Story</a>
+    <a href="#components">Components</a>
+    <a href="#install">Install</a>
+    <a href="#agents">Agents</a>
+    <a class="gh" href="https://github.com/anvil-gpui/anvil-ui" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section id="story" class="story" aria-label="Building an app with Anvil UI, step by step">
+    <h1 class="sr">Anvil UI: watch a Rust desktop app get built, one scroll at a time</h1>
+    <p class="sr" id="sr-step" aria-live="polite"></p>
+    <div class="stage">
+      <div class="ember" aria-hidden="true"></div>
+      <div class="cap">
+        <div class="capin">
+          <div class="ct" aria-hidden="true">Scroll, and a Rust desktop app builds itself.</div>
+          <p class="cx" aria-hidden="true">Anvil UI is 70 themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.</p>
+          <div class="cta">
+            <a class="btn big" href="https://github.com/anvil-gpui/anvil-ui" target="_blank" rel="noopener">Star on GitHub</a>
+            <a class="btn big ghost" href="#install">Skip to install</a>
+            <span class="hint">Scroll to start <b>↓</b></span>
+          </div>
+          <div class="srcrow"><a class="src off" target="_blank" rel="noopener">Read src/theme.rs</a><span class="xhint off">Hold <span class="kbd altkey">Alt</span> or press X-ray to see the Rust behind each part.</span></div>
+        </div>
+      </div>
+      <ol class="prog" aria-label="Steps"></ol>
+      <div class="panes">
+        <div class="code">
+          <div class="tabs">
+            <button data-pane="term">Terminal</button><button data-pane="toml" disabled>Cargo.toml</button><button data-pane="rs">src/main.rs</button>
+            <em class="meta"></em>
+            <button class="copy sm" data-copy-src aria-label="Copy main.rs as it stands">Copy</button>
+          </div>
+          <div class="cb"><pre class="lines"></pre></div>
+          <div class="rerr" hidden role="status"></div>
+        </div>
+        <div class="view"><div class="glow"></div><div class="forge"></div><div class="ghostwrap" aria-hidden="true" inert><div class="ghost forge"></div><span>Scroll to build this window</span></div><div class="types" hidden role="group" aria-label="Typed props of the Deploy button"></div></div>
+      </div>
+    </div>
+    <div class="steps"></div>
+  </section>
+
+  <section class="fband" aria-label="Anvil in numbers">
+    <div class="wrap fb">
+      <div><b data-count="70">70</b><span>components in 0.1, from Button to a week scheduler</span></div>
+      <div><b data-count="100000">100,000</b><span>rows in one data grid, virtualised so only the visible ones are drawn</span></div>
+      <div><b data-count="42">42</b><span>entities that keep their own state between renders</span></div>
+      <div><b data-count="160">160</b><span>lines of Rust for the app you just scrolled through</span></div>
+    </div>
+  </section>
+
+  <section id="components" class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>All 70 components, searchable with Anvil's own fuzzy match.</h2>
+        <p>This search runs <code>command::score</code>, ported line for line from the Rust. 28 are elements you build inline each render, and 42 are entities you create once with <code>cx.new</code> and keep in your view.</p>
+      </div>
+      <div class="filters">
+        <label class="search"><span class="glass">⌕</span><input id="q" type="search" placeholder="Search components, try grd or tost" autocomplete="off" spellcheck="false" aria-label="Search components"></label>
+        <div class="seg" role="radiogroup" aria-label="Kind">
+          <button role="radio" aria-checked="true" data-kind="">All</button>
+          <button role="radio" aria-checked="false" data-kind="element">Elements</button>
+          <button role="radio" aria-checked="false" data-kind="entity">Entities</button>
+        </div>
+      </div>
+      <p class="count" aria-live="polite"></p>
+      <div class="cards"></div>
+    </div>
+  </section>
+
+  <section id="install" class="band alt">
+    <div class="wrap two">
+      <div class="head">
+        <h2>One git dependency and one init call.</h2>
+        <p>Anvil sits on gpui 0.3 from crates.io. It is early days, so expect the API to change. Every component has its own runnable example named after its file in <code>src/</code>.</p>
+        <ul class="facts">
+          <li><b>70</b><span>components in 0.1</span></li>
+          <li><b>2</b><span>themes, light and dark</span></li>
+          <li><b>MIT or Apache 2.0</b><span>your choice</span></li>
+        </ul>
+      </div>
+      <div class="snips">
+        <div class="snip"><div class="sh"><span>Cargo.toml</span><button class="copy" data-copy="toml1">Copy</button></div><pre tabindex="0" data-lang="toml" data-id="toml1">[dependencies]
+anvil-ui = { git = "https://github.com/anvil-gpui/anvil-ui" }
+gpui = "0.3"
+gpui_platform = "0.3"</pre></div>
+        <div class="snip"><div class="sh"><span>main.rs</span><button class="copy" data-copy="rs1">Copy</button></div><pre tabindex="0" data-lang="rust" data-id="rs1">use anvil_ui::{Button, Theme, button::{Color, Variant}};
+
+anvil_ui::init(cx);
+cx.set_global(Theme::dark());
+
+Button::new("save", "Save")
+    .color(Color::Primary)
+    .variant(Variant::Solid)
+    .on_click(|_, _, _| println!("saved"));</pre></div>
+        <div class="snip"><div class="sh"><span>See every component</span><button class="copy" data-copy="sh1">Copy</button></div><pre tabindex="0" data-lang="shell" data-id="sh1">$ git clone https://github.com/anvil-gpui/anvil-ui
+$ cd anvil-ui
+$ cargo run --example demo</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents" class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Your coding agent can learn all 70 without reading the source.</h2>
+        <p>Two text files follow the llms.txt convention, and an MCP server answers with any component's API and its full example. The docs are compiled into the server, so it works offline and matches the version you built.</p>
+      </div>
+      <div class="agents">
+        <div class="agcol">
+        <article class="ag">
+          <h3>llms.txt</h3>
+          <p>An index of every component, one line each. Point an agent at it first.</p>
+          <a href="https://anvil-gpui.github.io/anvil-ui-site/llms.txt" target="_blank" rel="noopener">Open llms.txt</a>
+        </article>
+        <article class="ag">
+          <h3>llms-full.txt</h3>
+          <p>Every public type, builder method and event, with one section per component.</p>
+          <a href="https://anvil-gpui.github.io/anvil-ui-site/llms-full.txt" target="_blank" rel="noopener">Open llms-full.txt</a>
+        </article>
+        <article class="ag wide">
+          <h3>anvil-ui-mcp</h3>
+          <p>Two tools: <code>list_components</code> and <code>get_component</code>.</p>
+          <div class="snip"><div class="sh"><span>Claude Code</span><button class="copy" data-copy="mcp1">Copy</button></div><pre tabindex="0" data-lang="shell" data-id="mcp1">$ cargo install --git https://github.com/anvil-gpui/anvil-ui \
+    anvil-ui-mcp
+$ claude mcp add anvil-ui -- anvil-ui-mcp</pre></div>
+          <div class="snip"><div class="sh"><span>Cursor, Claude Desktop and others</span><button class="copy" data-copy="mcp2">Copy</button></div><pre tabindex="0" data-lang="json" data-id="mcp2">{ "mcpServers": { "anvil-ui": { "command": "anvil-ui-mcp" } } }</pre></div>
+        </article>
+        </div>
+        <figure class="agterm">
+          <div class="sh"><span>What an agent gets back from get_component</span><span class="dot" aria-hidden="true"></span></div>
+          <pre aria-live="off"></pre>
+          <figcaption>The real API section for Sonner, from the server's compiled-in docs. The full answer goes on to the complete example.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h17c0 4 3 6 7 6v2c-3 0-5 1-6 3l2 5H8l2-5c-1-2-3-3-6-3z" fill="currentColor"/></svg><span>Anvil UI</span></div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/anvil-gpui/anvil-ui" target="_blank" rel="noopener">Source</a>
+      <a href="https://github.com/anvil-gpui/anvil-ui/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://gpui.rs" target="_blank" rel="noopener">GPUI</a>
+      <a href="https://github.com/anvil-gpui/anvil-ui/blob/main/LICENSE-MIT" target="_blank" rel="noopener">License</a>
+    </nav>
+    <p>Licensed under MIT or Apache 2.0. Design inspired by HeroUI (MIT). Not affiliated with HeroUI or Zed Industries.</p>
+  </div>
+</footer>
+<div class="toastmsg" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

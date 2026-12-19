@@ -1,0 +1,13 @@
+# Anvil UI scroll-story site
+
+Static site, Vite + TypeScript, no framework.
+
+    npm install
+    npm run dev        # or: npx vite
+    npx vite build     # output in dist/
+
+- `src/story.ts`: the ten steps and the main.rs chunks each step adds. Every step's main.rs passed `cargo check` against anvil-ui (gpui 0.3, Rust 1.101 beta).
+- `src/app.ts`: the Forge window (sidebar, top bar, data grid with 100,000 virtual rows, area chart, toasts, command palette).
+- `src/main.ts`: scroll engine, code pane, component index, copy buttons.
+- `public/components.json`: name, summary, kind and API of all 70 components, from the repo's mcp/components.json.
+- Fonts: Geist and Geist Mono (OFL), hosted with the site in `public/fonts`.
