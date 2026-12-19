@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "ship": "vite build && node scripts/ship.mjs",
     "preview": "vite preview",
     "check:rust": "bash scripts/check-rust.sh"
   },

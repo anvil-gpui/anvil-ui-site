@@ -567,7 +567,7 @@ function renderCards() {
   const none = $('.none', cards)
   none.hidden = rank.size > 0
   none.textContent = `Nothing matches "${query}". Try fewer letters.`
-  $('.count').textContent = query || kind ? `${rank.size} of 70 match` : '70 components'
+  $('.count').textContent = query || kind ? `${rank.size} of %TOTAL% match` : '%TOTAL% components'
 }
 cards.addEventListener('click', e => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('[data-api]')

@@ -8,7 +8,10 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 NODE_NO_WARNINGS=1 node --experimental-strip-types "$here/scripts/dump-steps.ts" "$work/steps" >/dev/null
 mkdir -p "$work/forge/src"
-if [ -n "${ANVIL_PATH:-}" ]; then dep="anvil-ui = { path = \"$(cd "$ANVIL_PATH" && pwd)\" }"; else dep='anvil-ui = { git = "https://github.com/anvil-gpui/anvil-ui" }'; fi
+if [ -n "${ANVIL_PATH:-}" ]; then
+  # pwd -W gives C:/... in Git Bash, where cargo can't read /c/...; elsewhere it fails and pwd is right.
+  dep="anvil-ui = { path = \"$(cd "$ANVIL_PATH" && (pwd -W 2>/dev/null || pwd))\" }"
+else dep='anvil-ui = { git = "https://github.com/anvil-gpui/anvil-ui" }'; fi
 cat > "$work/forge/Cargo.toml" <<EOF
 [package]
 name = "forge"

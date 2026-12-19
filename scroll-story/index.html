@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anvil UI, built one scroll at a time</title>
-<meta name="claude:search" content="A scroll story website for Anvil UI, a Rust component library for GPUI. As you scroll, a real main.rs grows from cargo new to a full desktop app shell with a sidebar, data grid, chart, toasts and command palette, shown beside a live dark-themed app window. Below it are a searchable index of all 70 components, install steps and setup for AI coding agents. Like a scrollytelling product page or an interactive tutorial.">
+<title>Anvil UI: UI components for Rust GPUI apps</title>
+<meta name="description" content="%TOTAL% themed, typed components for desktop apps built on GPUI, the Rust UI framework behind Zed. Scroll to watch a real app get built in Rust, one component at a time. Open source under MIT or Apache 2.0.">
+<link rel="canonical" href="https://anvil-gpui.github.io/anvil-ui-site/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anvil UI: UI components for Rust GPUI apps">
+<meta property="og:description" content="%TOTAL% themed, typed components for desktop apps built on GPUI. Scroll to watch a real app get built in Rust.">
+<meta property="og:url" content="https://anvil-gpui.github.io/anvil-ui-site/">
+<meta property="og:image" content="https://anvil-gpui.github.io/anvil-ui-site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A deploy dashboard built with Anvil UI: sidebar, area chart and data grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A scroll story website for Anvil UI, a Rust component library for GPUI. As you scroll, a real main.rs grows from cargo new to a full desktop app shell with a sidebar, data grid, chart, toasts and command palette, shown beside a live dark-themed app window. Below it are a searchable index of all %TOTAL% components, install steps and setup for AI coding agents. Like a scrollytelling product page or an interactive tutorial.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,6 +33,7 @@
     <a href="#components">Components</a>
     <a href="#install">Install</a>
     <a href="#agents">Agents</a>
+    <a href="#faq">FAQ</a>
     <a class="gh" href="https://github.com/anvil-gpui/anvil-ui" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
@@ -34,7 +47,7 @@
       <div class="cap">
         <div class="capin">
           <div class="ct" aria-hidden="true">Scroll, and a Rust desktop app builds itself.</div>
-          <p class="cx" aria-hidden="true">Anvil UI is 70 themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.</p>
+          <p class="cx" aria-hidden="true">Anvil UI is %TOTAL% themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.</p>
           <div class="cta">
             <a class="btn big" href="https://github.com/anvil-gpui/anvil-ui" target="_blank" rel="noopener">Star on GitHub</a>
             <a class="btn big ghost" href="#install">Skip to install</a>
@@ -62,9 +75,9 @@
 
   <section class="fband" aria-label="Anvil in numbers">
     <div class="wrap fb">
-      <div><b data-count="70">70</b><span>components in 0.1, from Button to a week scheduler</span></div>
+      <div><b data-count="%TOTAL%">%TOTAL%</b><span>components in 0.1, from Button to a week scheduler</span></div>
       <div><b data-count="100000">100,000</b><span>rows in one data grid, virtualised so only the visible ones are drawn</span></div>
-      <div><b data-count="42">42</b><span>entities that keep their own state between renders</span></div>
+      <div><b data-count="%ENTITIES%">%ENTITIES%</b><span>entities that keep their own state between renders</span></div>
       <div><b data-count="160">160</b><span>lines of Rust for the app you just scrolled through</span></div>
     </div>
   </section>
@@ -72,8 +85,8 @@
   <section id="components" class="band">
     <div class="wrap">
       <div class="head">
-        <h2>All 70 components, searchable with Anvil's own fuzzy match.</h2>
-        <p>This search runs <code>command::score</code>, ported line for line from the Rust. 28 are elements you build inline each render, and 42 are entities you create once with <code>cx.new</code> and keep in your view.</p>
+        <h2>All %TOTAL% components, searchable with Anvil's own fuzzy match.</h2>
+        <p>This search runs <code>command::score</code>, ported line for line from the Rust. %ELEMENTS% are elements you build inline each render, and %ENTITIES% are entities you create once with <code>cx.new</code> and keep in your view.</p>
       </div>
       <div class="filters">
         <label class="search"><span class="glass">⌕</span><input id="q" type="search" placeholder="Search components, try grd or tost" autocomplete="off" spellcheck="false" aria-label="Search components"></label>
@@ -94,7 +107,7 @@
         <h2>One git dependency and one init call.</h2>
         <p>Anvil sits on gpui 0.3 from crates.io. It is early days, so expect the API to change. Every component has its own runnable example named after its file in <code>src/</code>.</p>
         <ul class="facts">
-          <li><b>70</b><span>components in 0.1</span></li>
+          <li><b>%TOTAL%</b><span>components in 0.1</span></li>
           <li><b>2</b><span>themes, light and dark</span></li>
           <li><b>MIT or Apache 2.0</b><span>your choice</span></li>
         </ul>
@@ -123,7 +136,7 @@ $ cargo run --example demo</pre></div>
   <section id="agents" class="band">
     <div class="wrap">
       <div class="head">
-        <h2>Your coding agent can learn all 70 without reading the source.</h2>
+        <h2>Your coding agent can learn all %TOTAL% without reading the source.</h2>
         <p>Two text files follow the llms.txt convention, and an MCP server answers with any component's API and its full example. The docs are compiled into the server, so it works offline and matches the version you built.</p>
       </div>
       <div class="agents">
@@ -153,6 +166,20 @@ $ claude mcp add anvil-ui -- anvil-ui-mcp</pre></div>
           <figcaption>The real API section for Sonner, from the server's compiled-in docs. The full answer goes on to the complete example.</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band alt">
+    <div class="wrap two">
+      <div class="head"><h2>Questions about Anvil UI</h2></div>
+      <dl class="faq">
+        <div><dt>Is it on crates.io?</dt><dd>Not yet. Add it as a git dependency for now. It will publish as <code>anvil-ui</code> once the API settles.</dd></div>
+        <div><dt>Is it ready for production apps?</dt><dd>Not yet. This is version 0.1, and the API will change between releases.</dd></div>
+        <div><dt>Which platforms does it run on?</dt><dd>Every platform GPUI 0.3 supports. Development and testing start on Windows.</dd></div>
+        <div><dt>Can I use my brand colours?</dt><dd>Yes. <code>Theme</code> is a plain struct of colours. Fill one with your own and install it with <code>cx.set_global</code>.</dd></div>
+        <div><dt>Is it part of Zed?</dt><dd>No. Anvil UI is an independent project built on GPUI, which Zed Industries develops.</dd></div>
+        <div><dt>How do I add a component?</dt><dd>Open an issue to propose it, then send a pull request with the component, its tests and an example.</dd></div>
+      </dl>
     </div>
   </section>
 </main>

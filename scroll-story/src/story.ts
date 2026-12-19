@@ -17,7 +17,7 @@ export const STEPS: Step[] = [
     id: 'new',
     label: 'cargo new',
     title: 'Scroll, and a Rust desktop app builds itself.',
-    text: 'Anvil UI is 70 themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.',
+    text: 'Anvil UI is %TOTAL% themed components for GPUI, the GPU-accelerated framework behind Zed. Keep scrolling: one real main.rs grows from an empty crate to a working app shell, one component at a time.',
     pane: 'term',
   },
   {
