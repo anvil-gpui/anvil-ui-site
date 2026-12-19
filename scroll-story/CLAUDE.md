@@ -4,7 +4,7 @@ Handoff notes for Claude Code. Read this before changing anything.
 
 ## What this is
 
-The Anvil UI website (anvil-gpui/anvil-ui, a component library for GPUI in Rust). The page opens on `cargo new forge`. Each scroll step writes a few lines of real Rust into main.rs, then the matching Anvil component lands in a live "Forge" window: sidebar, top bar with buttons and breadcrumbs, a data grid with 100,000 rows, an area chart, Sonner toasts, a command palette. The last step compiles and runs the app. After the story come a stats band, a searchable index of all 70 components, install steps, and a section for agents (MCP, llms.txt).
+The Anvil UI website (anvil-gpui/anvil-ui, a component library for GPUI in Rust). The page opens on `cargo new forge`. Each scroll step writes a few lines of real Rust into main.rs, then the matching Anvil component lands in a live "Forge" window: sidebar, top bar with buttons and breadcrumbs, a data grid with 100,000 rows, an area chart, Sonner toasts, a command palette. The last step compiles and runs the app. After the story come a stats band, a searchable index of every component, install steps, and a section for agents (MCP, llms.txt).
 
 The source lives in the `scroll-story/` folder of anvil-gpui/anvil-ui-site. GitHub Pages serves the repo root of `main` with no build step, so the built files are committed there: `npm run ship` builds and copies `dist/` over the root. Never edit the root `index.html`, `assets/` or `fonts/` by hand. `llms.txt` and `llms-full.txt` at the root are written by anvil-ui's `scripts/gen_llms.py`.
 
