@@ -1,19 +1,17 @@
 {
-  "name": "anvil-story",
+  "name": "anvil-ui-scroll-story",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:rust": "bash scripts/check-rust.sh"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
-    "playwright": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
-  }
+  },
+  "private": true
 }
